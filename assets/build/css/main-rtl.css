@@ -12781,3 +12781,182 @@ html.sr .ele-has-scroll-reveal .ele-pagination-wrap {
 	}
 }
 
+/*--------------------------------------------------------------
+# Story Docs
+--------------------------------------------------------------
+ * Compatibility with the Story Docs plugin. Its templates put the article
+ * in .storydocs-article__body rather than .entry-content, so none of the
+ * content rules above reach it, and its stylesheet hard-codes light colours
+ * in --sd-* tokens. Mapping those to the --ele-* tokens makes the docs
+ * follow the palette and the dark mode switch. The plugin stylesheet loads
+ * after this one, so every rule is scoped under .storydocs-wrap to win
+ * (and the token block under `body`, as the plugin sets them on the same
+ * class).
+ */
+body .storydocs-wrap {
+	--sd-bg: var(--ele-base-100);
+	--sd-text: var(--ele-text-color);
+	--sd-muted: color-mix(in srgb, var(--ele-text-color) 72%, transparent);
+	--sd-border: var(--ele-base-300);
+	--sd-accent: var(--ele-primary-color);
+	--sd-soft: var(--ele-base-100);
+}
+
+.storydocs-wrap :is(.storydocs-article__title, .storydocs-tree summary, .storydocs-feedback__question) {
+	color: var(--ele-heading-color);
+}
+
+.storydocs-wrap .storydocs-version-switcher {
+	max-width: none;
+	margin: 0 0 24px;
+}
+
+.storydocs-wrap .storydocs-btn {
+	color: var(--ele-heading-color);
+	background: var(--sd-bg);
+}
+
+/* Article body: the theme's content rhythm, tuned for reference docs. */
+.storydocs-wrap .storydocs-article__body {
+	--wp--style--global--content-size: 100%;
+	color: var(--ele-text-color);
+	overflow-wrap: break-word;
+}
+
+.storydocs-wrap .storydocs-article__body > * {
+	margin-top: 0;
+	margin-bottom: 1.25em;
+}
+
+.storydocs-wrap .storydocs-article__body > :last-child {
+	margin-bottom: 0;
+}
+
+.storydocs-wrap .storydocs-article__body :is(h1, h2, h3, h4, h5, h6) {
+	margin-top: 1.75em;
+	margin-bottom: 0.5em;
+	color: var(--ele-heading-color);
+	line-height: 1.3;
+}
+
+.storydocs-wrap .storydocs-article__body h2 {
+	margin-top: 2.25em;
+}
+
+.storydocs-wrap .storydocs-article__body > :is(h1, h2, h3, h4, h5, h6):first-child,
+.storydocs-wrap .storydocs-article__body hr + :is(h1, h2, h3, h4, h5, h6) {
+	margin-top: 0;
+}
+
+/* :not() lifts this past core's 100px `.wp-block-separator:not():not()` rule. */
+.storydocs-wrap .storydocs-article__body hr:not(.is-style-dots) {
+	width: 100%;
+	margin: 2.5em 0;
+	border: 0;
+	border-top: 1px solid var(--ele-base-300);
+}
+
+.storydocs-wrap .storydocs-article__body :is(ul, ol) {
+	padding-inline-start: 1.625em;
+}
+
+.storydocs-wrap .storydocs-article__body li {
+	padding-inline-start: 0.25em;
+}
+
+.storydocs-wrap .storydocs-article__body li + li {
+	margin-top: 0.5em;
+}
+
+.storydocs-wrap .storydocs-article__body li > :is(ul, ol) {
+	margin: 0.5em 0 0;
+}
+
+.storydocs-wrap .storydocs-article__body li::marker {
+	color: var(--ele-text-color);
+}
+
+.storydocs-wrap .storydocs-article__body a {
+	color: var(--ele-link-color);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+.storydocs-wrap .storydocs-article__body a:hover {
+	color: var(--ele-link-hover-color);
+}
+
+.storydocs-wrap .storydocs-article__body :is(strong, b) {
+	color: var(--ele-heading-color);
+	font-weight: 600;
+}
+
+/* Quotes in docs are notes and tips, so draw them as callouts. */
+.storydocs-wrap .storydocs-article__body blockquote {
+	margin: 1.5em 0;
+	padding: 1em 1.25em;
+	color: var(--ele-text-color);
+	font-size: 0.9375em;
+	font-style: normal;
+	background: var(--ele-base-100);
+	border: var(--ele-border);
+	border-inline-start: 4px solid var(--ele-primary-color);
+	border-radius: 8px 0 0 8px;
+}
+
+.storydocs-wrap .storydocs-article__body blockquote > * {
+	margin: 0;
+}
+
+.storydocs-wrap .storydocs-article__body blockquote > * + * {
+	margin-top: 0.5em;
+}
+
+.storydocs-wrap .storydocs-article__body :not(pre) > code {
+	padding: 0.15em 0.4em;
+	color: var(--ele-heading-color);
+	font-size: 0.875em;
+	background: var(--ele-base-200);
+	border: var(--ele-border);
+	border-radius: 4px;
+	-webkit-box-decoration-break: clone;
+	        box-decoration-break: clone;
+}
+
+.storydocs-wrap .storydocs-article__body img {
+	max-width: 100%;
+	height: auto;
+}
+
+.storydocs-wrap .storydocs-article__body table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.storydocs-wrap .storydocs-article__body :is(th, td) {
+	padding: 8px 12px;
+	text-align: start;
+	vertical-align: top;
+	border: var(--ele-border);
+}
+
+.storydocs-wrap .storydocs-article__body th {
+	color: var(--ele-heading-color);
+	background: var(--ele-base-100);
+}
+
+/*
+ * The plugin's one-column grid uses `1fr`, whose minimum is the content's
+ * min-content width, so long words and code push the page sideways on
+ * phones. minmax(0, 1fr) lets the column shrink to the viewport.
+ */
+@media (max-width: 800px) {
+
+	.storydocs-wrap.storydocs-layout {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 24px;
+		padding-inline: 16px;
+	}
+}
+
