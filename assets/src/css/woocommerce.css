@@ -7,6 +7,24 @@ WooCommerce styles override
 /**
  * Shop tables
  */
+
+/*
+ * main.css tints `.entry-content table` header and footer rows; store tables
+ * (the Cart block's items, cart/checkout/account shop tables) use plain rows
+ * with small uppercase column labels instead.
+ */
+.entry-content :is(.wc-block-cart-items, table.shop_table) > :is(thead, tfoot) {
+	background: none;
+}
+
+.entry-content table.shop_table > thead th {
+	color: var(--ele-text-color);
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
 table.shop_table_responsive thead {
 	display: none;
 }
@@ -1470,6 +1488,13 @@ p.no-comments {
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 	color: var(--ele-text-color);
+}
+
+/* The label is a span, which main.css gives its own typography. */
+.wc-block-cart .wc-block-cart-items__header th span {
+	font: inherit;
+	letter-spacing: inherit;
+	text-transform: inherit;
 }
 
 .wc-block-cart .wc-block-cart-items td,
