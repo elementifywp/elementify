@@ -91,7 +91,7 @@ class Customizer {
 					'section'     => $section_id,
 					'priority'    => 25,
 					'label'       => esc_html__( 'Enable schema.org markup', 'elementify' ),
-					'description' => esc_html__( 'Describe the site to search engines with schema.org microdata: the header, navigation, sidebar and footer, each post\'s headline, image, author and dates, comments and breadcrumbs. Turn this off if an SEO plugin already prints a complete schema graph.', 'elementify' ),
+					'description' => esc_html__( 'Add schema.org microdata attributes to the theme\'s markup: the header, navigation, sidebar and footer, each post\'s headline, image, author and dates, comments and breadcrumbs. Turn this off if a plugin already adds structured data for the same items.', 'elementify' ),
 					'default'     => true,
 				]
 			)
@@ -118,7 +118,7 @@ class Customizer {
 			'elementify_schema',
 			[
 				'title'       => esc_html__( 'Schema Markup', 'elementify' ),
-				'description' => esc_html__( 'Describe the site to search engines with schema.org microdata: the header, navigation, sidebar and footer, each post\'s headline, image, author and dates, comments and breadcrumbs. Turn this off if an SEO plugin already prints a complete schema graph.', 'elementify' ),
+				'description' => esc_html__( 'Add schema.org microdata attributes to the theme\'s markup: the header, navigation, sidebar and footer, each post\'s headline, image, author and dates, comments and breadcrumbs. Turn this off if a plugin already adds structured data for the same items.', 'elementify' ),
 				'priority'    => 160,
 			]
 		);

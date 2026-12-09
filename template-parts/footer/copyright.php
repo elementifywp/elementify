@@ -14,7 +14,7 @@ $copyright  = str_replace( '{site_title}', get_bloginfo( 'name' ), $copyright );
 $copyright .= sprintf(
 /* translators: 1: title. */
 	esc_html__( ' - WordPress Theme by %1$s', 'elementify' ),
-	'<a href="' . esc_url( 'https://www.elementifythemes.com/' ) . '" rel="nofollow noopener" target="_self">' . esc_html__( 'Elementify Themes', 'elementify' ) . '</a>'
+	'<a href="' . esc_url( 'https://elementifywp.com/' ) . '" rel="nofollow">' . esc_html__( 'Elementify Themes', 'elementify' ) . '</a>'
 );
 ?>
 <footer id="colophon" class="site-footer ele-site-footer"<?php echo \Elementify\Inc\Utils::microdata_attr( 'footer' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in Utils::schema_org_definitions(). ?>>

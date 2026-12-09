@@ -23,12 +23,14 @@ if ( ! defined( 'ELEMENTIFY_DIR_URI' ) ) {
 	define( 'ELEMENTIFY_DIR_URI', untrailingslashit( get_template_directory_uri() ) );
 }
 
+// Compiled assets (webpack output). Kept for child themes; the theme itself
+// builds its asset URLs in Elementify\Inc\Assets.
 if ( ! defined( 'ELEMENTIFY_BUILD_PATH' ) ) {
-	define( 'ELEMENTIFY_BUILD_PATH', ELEMENTIFY_DIR_PATH . '/build' );
+	define( 'ELEMENTIFY_BUILD_PATH', ELEMENTIFY_DIR_PATH . '/assets/build' );
 }
 
 if ( ! defined( 'ELEMENTIFY_BUILD_URI' ) ) {
-	define( 'ELEMENTIFY_BUILD_URI', ELEMENTIFY_DIR_URI . '/build' );
+	define( 'ELEMENTIFY_BUILD_URI', ELEMENTIFY_DIR_URI . '/assets/build' );
 }
 
 if ( ! defined( 'ELEMENTIFY_BUILD_JS_DIR_PATH' ) ) {

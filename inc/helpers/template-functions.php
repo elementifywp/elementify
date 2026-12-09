@@ -52,7 +52,7 @@ if ( ! function_exists( 'elementify_body_classes' ) ) {
 		 */
 		$classes = apply_filters( 'elementify_body_classes', $classes );
 
-		return array_unique( $classes ); // phpcs:ignore$classes;
+		return array_unique( $classes );
 	}
 }
 

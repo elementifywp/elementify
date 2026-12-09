@@ -8,8 +8,8 @@
 define( 'ELEMENTIFY_VERSION', '1.0.0' );
 define( 'ELEMENTIFY_DIR_PATH', __DIR__ . '/../..' );
 define( 'ELEMENTIFY_DIR_URI', 'https://example.com/wp-content/themes/elementify' );
-define( 'ELEMENTIFY_BUILD_PATH', ELEMENTIFY_DIR_PATH . '/build' );
-define( 'ELEMENTIFY_BUILD_URI', ELEMENTIFY_DIR_URI . '/build' );
+define( 'ELEMENTIFY_BUILD_PATH', ELEMENTIFY_DIR_PATH . '/assets/build' );
+define( 'ELEMENTIFY_BUILD_URI', ELEMENTIFY_DIR_URI . '/assets/build' );
 define( 'ELEMENTIFY_BUILD_JS_DIR_PATH', ELEMENTIFY_BUILD_PATH . '/js' );
 define( 'ELEMENTIFY_BUILD_JS_URI', ELEMENTIFY_BUILD_URI . '/js' );
 define( 'ELEMENTIFY_BUILD_CSS_DIR_PATH', ELEMENTIFY_BUILD_PATH . '/css' );

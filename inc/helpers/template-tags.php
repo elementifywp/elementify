@@ -58,7 +58,7 @@ if ( ! function_exists( 'elementify_the_post_thumbnail' ) ) {
 	 * @return void
 	 */
 	function elementify_the_post_thumbnail( $post_id, $size = 'medium', $additional_attributes = [] ) {
-		echo elementify_get_the_post_thumbnail( $post_id, $size, $additional_attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo elementify_get_the_post_thumbnail( $post_id, $size, $additional_attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Image markup from core's get_the_post_thumbnail().
 	}
 }
 
@@ -96,7 +96,7 @@ if ( ! function_exists( 'elementify_posted_on' ) ) {
 			'<a href="' . esc_url( $post_date_archive_permalink ) . '" rel="bookmark">' . $time_string . '</a>'
 		);
 
-		echo '<span class="posted-on text-secondary">' . $posted_on . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<span class="posted-on text-secondary">' . $posted_on . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts above.
 	}
 }
 
@@ -114,7 +114,7 @@ if ( ! function_exists( 'elementify_posted_by' ) ) {
 			'<span class="author vcard"><a href="' . esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ) . '">' . esc_html( get_the_author() ) . '</a></span>'
 		);
 
-		echo '<span class="byline text-secondary">' . $byline . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<span class="byline text-secondary">' . $byline . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts above.
 	}
 }
 
@@ -185,6 +185,8 @@ if ( ! function_exists( 'elementify_the_excerpt' ) ) {
 		}
 
 		// Only truncate — and only append the tail — when the text exceeds the limit.
+		$more = '';
+
 		if ( mb_strlen( $text ) > $trim_character_count ) {
 			$text = mb_substr( $text, 0, $trim_character_count );
 
@@ -197,16 +199,16 @@ if ( ! function_exists( 'elementify_the_excerpt' ) ) {
 
 			$text = rtrim( $text );
 
-			$text .= $link
+			$more = $link
 				? sprintf(
 					' <a class="ele-link" href="%1$s">%2$s</a>',
 					esc_url( get_the_permalink( $post ) ),
 					esc_html( $tail )
 				)
-				: $tail;
+				: esc_html( $tail );
 		}
 
-		echo wpautop( $text ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo wpautop( esc_html( $text ) . $more ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Text and tail escaped here, the link when built; wpautop() only adds <p>.
 	}
 }
 
@@ -339,8 +341,9 @@ if ( ! function_exists( 'elementify_has_gravatar' ) ) {
 	 * When constructing the URL, use the parameter d=404.
 	 * This will cause Gravatar to return a 404 error rather than an image if the user hasn't set a picture.
 	 *
-	 * Note: the second path makes a remote request via wp_remote_head(), so this
-	 * function is not safe to call on every comment without caching.
+	 * The second path makes a remote request via wp_remote_head(), so its
+	 * answer is cached per address for a day (an hour after a failed
+	 * request): listings would otherwise make one request per card.
 	 *
 	 * @param string $user_email User email.
 	 * @return bool Whether the avatar exists.
@@ -348,21 +351,35 @@ if ( ! function_exists( 'elementify_has_gravatar' ) ) {
 	function elementify_has_gravatar( $user_email ) {
 		$gravatar_url = get_avatar_url( $user_email );
 
+		if ( ! $gravatar_url ) {
+			return false;
+		}
+
 		if ( elementify_is_uploaded_via_wp_admin( $gravatar_url ) ) {
 			return true;
 		}
 
-		$gravatar_url = sprintf( '%s&d=404', $gravatar_url );
+		$cache_key = 'elementify_gravatar_' . md5( strtolower( trim( (string) $user_email ) ) );
+		$cached    = get_transient( $cache_key );
+
+		if ( 'yes' === $cached || 'no' === $cached ) {
+			return 'yes' === $cached;
+		}
 
 		// Make a request to the Gravatar URL and inspect the response status.
-		$response = wp_remote_head( $gravatar_url );
+		$response = wp_remote_head( add_query_arg( 'd', '404', $gravatar_url ), [ 'timeout' => 3 ] );
 
 		if ( is_wp_error( $response ) ) {
+			set_transient( $cache_key, 'no', HOUR_IN_SECONDS );
 			return false;
 		}
 
 		// A 200 status means the user has uploaded the avatar on the Gravatar site.
-		return 200 === wp_remote_retrieve_response_code( $response );
+		$has_avatar = 200 === wp_remote_retrieve_response_code( $response );
+
+		set_transient( $cache_key, $has_avatar ? 'yes' : 'no', DAY_IN_SECONDS );
+
+		return $has_avatar;
 	}
 }
 
@@ -387,14 +404,14 @@ if ( ! function_exists( 'elementify_entry_footer' ) ) :
 			$categories_list = get_the_category_list( esc_html__( ', ', 'elementify' ) );
 			if ( $categories_list ) {
 				/* translators: 1: list of categories. */
-				printf( '<span class="cat-links">' . esc_html__( 'Posted in %1$s', 'elementify' ) . '</span>', $categories_list ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				printf( '<span class="cat-links">' . esc_html__( 'Posted in %1$s', 'elementify' ) . '</span>', $categories_list ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Term links escaped by core's get_the_category_list().
 			}
 
 			/* translators: used between list items, there is a space after the comma */
 			$tags_list = get_the_tag_list( '', esc_html_x( ', ', 'list item separator', 'elementify' ) );
 			if ( $tags_list ) {
 				/* translators: 1: list of tags. */
-				printf( '<span class="tags-links">' . esc_html__( 'Tagged %1$s', 'elementify' ) . '</span>', $tags_list ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				printf( '<span class="tags-links">' . esc_html__( 'Tagged %1$s', 'elementify' ) . '</span>', $tags_list ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Term links escaped by core's get_the_tag_list().
 			}
 		}
 

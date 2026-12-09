@@ -79,7 +79,7 @@ function autoloader( $resource_name = '' ) {
 
 	if ( ! empty( $resource_path ) && file_exists( $resource_path ) && ( 0 === $is_valid_file || 2 === $is_valid_file ) ) {
 		// We already making sure that file is exists and valid.
-		require_once( $resource_path ); // phpcs:ignore
+		require_once $resource_path;
 	}
 }
 

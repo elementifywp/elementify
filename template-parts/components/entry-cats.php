@@ -24,7 +24,7 @@ if ( in_array( get_post_type( $the_post_id ), [ 'page' ], true ) ) {
 				$categories_list = get_the_category_list( ' ' );
 				if ( $categories_list ) {
 					/* translators: 1: list of categories. */
-					printf( '<span class="ele-meta-text ele-d-flex ele-flex-wrap ele-align-items-center">%1$s</span>', $categories_list ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					printf( '<span class="ele-meta-text ele-d-flex ele-flex-wrap ele-align-items-center">%1$s</span>', $categories_list ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Term links escaped by core's get_the_category_list().
 				}
 			}
 			?>

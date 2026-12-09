@@ -85,7 +85,7 @@ if ( ! function_exists( 'elementify_site_title' ) ) {
 			return $html;
 		}
 
-		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts above; the *_html filter is for trusted code.
 	}
 }
 
@@ -132,7 +132,7 @@ if ( ! function_exists( 'elementify_site_description' ) ) {
 			return $html;
 		}
 
-		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts above; the *_html filter is for trusted code.
 	}
 }
 
@@ -187,7 +187,7 @@ if ( ! function_exists( 'elementify_site_logo' ) ) {
 			return $html;
 		}
 
-		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts above; the *_html filter is for trusted code.
 	}
 }
 
@@ -421,7 +421,7 @@ function elementify_get_the_svg( $group, $icon, $size ) {
  * @return void
  */
 function elementify_the_svg( $group, $icon, $size ) {
-	echo Svg_Icons::get_svg( $group, $icon, $size ); //phpcs:ignore WordPress.Security.EscapeOutput
+	echo Svg_Icons::get_svg( $group, $icon, $size ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static markup from the theme's icon registry; size printed with %d.
 }
 
 /*

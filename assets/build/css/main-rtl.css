@@ -3405,6 +3405,7 @@ object {
 	.ele-featured-image-wrap.ele-alignwide,
 [data-prefix="single-post"][data-sidebar="none"] .entry-content .alignwide,
 [data-prefix="single-page"][data-sidebar="none"] .entry-content .alignwide {
+
 	/*
 	 * Break out up to 60px each side, but never past the viewport minus the
 	 * content gutter; a fixed 120px overflowed (horizontal scroll) whenever
@@ -3675,6 +3676,7 @@ object {
 
 .ele-has-transparent-header .site-header.ele-header-contain {
 	top: var(--ele-transition-header-offset, 10px);
+
 	/* width: var(--ele-container-width); */
 	padding: 0 var(--ele-content-h-gap, 10px);
 }
@@ -7100,6 +7102,7 @@ Comments
 /* The offset, padding and fill only apply to the label that sits inside the field. */
 [data-form-label="inside"] .comment-form p:not(.comment-form-cookies-consent) label {
 	right: 12px;
+
 	/* background-color: var(
 		--ele-form-field-background-initial-color,
 		var(--ele-base-300)
@@ -10592,6 +10595,7 @@ html.sr .ele-has-scroll-reveal .ele-pagination-wrap {
 	.ele-container,
 	.ele-container-contain,
 	.ele-header-search-enable .ele-modal .ele-modal-content {
+
 		/* width: var(--ele-container-width); */
 		padding: 0 var(--ele-content-h-gap, 10px);
 	}

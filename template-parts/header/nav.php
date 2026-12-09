@@ -37,7 +37,7 @@ use Elementify\Inc\Utils;
 										?>
 										<p class="ele-site-description"<?php echo Utils::microdata_attr( 'description' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in Utils::schema_org_definitions(). ?>>
 										<?php
-										echo $elementify_description; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+										echo esc_html( $elementify_description );
 										?>
 										</p>
 									<?php endif; ?>
