@@ -114,7 +114,7 @@ class Elementify {
 		 */
 		add_theme_support( 'post-thumbnails' );
 
-		add_post_type_support( 'page', 'excerpt' ); // change page with your post type slug.
+		add_post_type_support( 'page', 'excerpt' ); // Page excerpts show in listings and search results.
 
 		// Add theme support for selective refresh for widgets.
 		/**

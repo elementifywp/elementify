@@ -17,7 +17,9 @@ module.exports = function ( grunt ) {
 	const slug = pkg.name;
 
 	// Allowlist of files that ship with the theme. Anything not listed here
-	// (sources, tests, tooling configs, vendor/, node_modules/) stays out.
+	// (tests, linters, vendor/, node_modules/) stays out. The asset sources
+	// and their build config ship too: WordPress.org requires the source of
+	// compiled or minified files.
 	const themeFiles = [
 		'*.php',
 		'style.css',
@@ -28,6 +30,12 @@ module.exports = function ( grunt ) {
 		'LICENSE*',
 		'wpml-config.xml',
 		'assets/build/**',
+		'assets/src/**',
+		'package.json',
+		'webpack.config.js',
+		'postcss.config.js',
+		'babel.config.js',
+		'.browserslistrc',
 		'inc/**',
 		'languages/**',
 		'template-parts/**',

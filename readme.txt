@@ -4,7 +4,7 @@ Contributors: elementifythemes
 Tags: custom-background, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready
 
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GNU General Public License v2 or later
@@ -28,9 +28,13 @@ Elementify is a sleek and minimalist WordPress blog theme, thoughtfully designed
 
 Elementify includes styles for WooCommerce shop, product, cart, checkout and account pages.
 
+= Where is the source code of the CSS and JavaScript? =
+
+The compiled files in `assets/build/` are built from the sources in `assets/src/`, which ship with the theme together with the build configuration (`package.json`, `webpack.config.js`, `postcss.config.js`, `babel.config.js`). To rebuild them, run `pnpm install` and `pnpm run build` (Node.js 22.22.2 or later, or 24.15 or later; the build uses @wordpress/scripts).
+
 = Does the theme add structured data? =
 
-Yes. Elementify describes the header, navigation, sidebar, footer, posts, authors, comments and breadcrumbs with schema.org microdata. If an SEO plugin already prints a complete schema graph, turn it off under Appearance > Customize > Schema Markup.
+Yes. Elementify's markup carries schema.org microdata attributes for the header, navigation, sidebar, footer, posts, authors, comments and breadcrumbs. If a plugin already adds structured data for the same items, turn it off under Appearance > Customize > Schema Markup.
 
 == Changelog ==
 

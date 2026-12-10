@@ -38,9 +38,9 @@ Running the whole suite will not come back clean. Current baseline on `main`:
 | `pnpm run analyze:php` | passes (baseline absorbs pre-existing issues) |
 | `composer run lint:syntax` | passes |
 | `pnpm run lint:css` | passes (`no-descending-specificity` is disabled in `.stylelintrc.json`; reordering selectors in `main.css` would change the cascade) |
-| `vendor/bin/phpcs` | **fails**, 407 errors / 149 warnings across 43 files. Only 38 auto-fixable |
+| `vendor/bin/phpcs` | passes (0 findings over the 44 shipped PHP files; each `phpcs:ignore` carries a reason, keep it that way) |
 
-So: lint the files you touched rather than the repo, and do not treat these pre-existing counts as regressions you introduced.
+`.phpcs-cache.json` can make a full run skip files: pass `--cache=/tmp/x.json` (or a file list) when the count of checked files looks low.
 
 Note that CI runs `vendor/bin/phpcs -q --report=checkstyle | cs2pr` without `pipefail`, so the PHP job does not actually fail on PHPCS violations, while the JS job's `pnpm run lint:css` does fail, so keep CSS lint clean.
 
@@ -60,7 +60,7 @@ There is no Sass and no Tailwind (Tailwind was deliberately removed). `assets/sr
 
 The block editor loads `assets/build/css/main.css` plus `assets/build/css/editor.css` via `add_editor_style()`. `editor.css` mirrors the few `main.css` rules scoped to front-end-only wrappers (the `.ele-button-fill` body class, `.entry-content`). Each mirror block cites the `main.css` rule it copies; when you change one of those rules, update its mirror.
 
-Dark mode is server-driven: `elementify_html_attributes()` (`inc/helpers/functions.php:652`) sets `data-theme="dark"` when the `darkMode` cookie exists, else `light`. `main.css` keys everything off `[data-theme="dark"]` / `[data-theme="light"]`.
+Dark mode: `elementify_html_attributes()` (`inc/helpers/functions.php`) always prints `data-theme="light"`, so full-page caches serve one copy; a colour-mode switcher (the Elementify Framework's Color Mode module) changes it through the `elementify_html_attributes` filter and a `<head>` script. `main.css` keys everything off `[data-theme="dark"]` / `[data-theme="light"]`.
 
 `postcss.config.js` and `babel.config.js` exist at the project root, so wp-scripts uses them instead of its built-in defaults. `postcss.config.js` therefore has to add cssnano itself for production builds.
 
@@ -82,19 +82,17 @@ Dark mode is server-driven: `elementify_html_attributes()` (`inc/helpers/functio
   - `Breadcrumb_Trail`: a vendored breadcrumb library, and the source of most baseline entries.
 - **Hard-coded settings:** components contain "settings" arrays such as `$header_preset = ['desktop' => '1']` (`template-parts/components/entry-header.php:11`). These are placeholders for future Customizer options, which is why the surrounding `in_array`/`array_key_exists` guards read as dead code and produce "always true/false" PHPStan findings.
 - **Assets:** `Assets` enqueues `assets/build/...` using literal `ELEMENTIFY_DIR_URI . '/assets/build/...'` paths, reading version and dependencies through `get_asset_meta()` from the `*.asset.php` manifests (it falls back to the theme version if the manifest is missing). `main.js` loads deferred and reads translated submenu toggle labels from `window.elementifyMenu`, injected as an inline script before it. The customizer preview script depends on `customize-preview` and `jquery`.
-- **Naming:** text domain `elementify`. Global prefixes are `elementify_` (functions), `ELEMENTIFY_` (constants) and `Elementify` (classes), enforced by PHPCS `PrefixAllGlobals`. Some legacy functions break this and are a large share of the current PHPCS errors: `bizness_get_nav_menus` (`inc/helpers/functions.php:27`), `twenty_twenty_one_get_social_link_svg` and `twenty_twenty_one_nav_menu_social_icons` (`inc/helpers/functions.php:505`, `:520`), and the misspelled `elemetify_pagination` (`inc/helpers/functions.php:363`, called from `template-functions.php:323`). `wpml-config.xml` lists the translatable `theme_mods_elementify` keys; update it when adding text Customizer settings.
+- **Naming:** text domain `elementify`. Global prefixes are `elementify_` (functions), `ELEMENTIFY_` (constants) and `Elementify` (classes), enforced by PHPCS `PrefixAllGlobals`. `wpml-config.xml` lists the translatable `theme_mods_elementify` keys; update it when adding text Customizer settings.
 
 ## Known inconsistencies
 
-- The `ELEMENTIFY_BUILD_*` and `ELEMENTIFY_IMG_URI` constants in `functions.php` point at `/build`, but the real output is `/assets/build`. Nothing in the theme reads them (`Assets` hard-codes the correct path), so they are dead and misleading. The PHPStan bootstrap mirrors the same wrong values. Renaming them to `ELEMENTIFY_ASSETS_BUILD_*` and pointing them at `/assets/build` would be the consistent fix.
-- `readme.txt` still carries Underscores boilerplate: "A starter theme called Elementify.", `Contributors: automattic`, and a 2015 changelog. Worth cleaning before a WordPress.org submission.
-- `style.css` has `Author: Elementify Themes` and a `screenshot.png` of 264 bytes. Both matter for Theme Check.
-- The theme claims WooCommerce and Jetpack Infinite Scroll support in `readme.txt`, but no such support is registered in `class-elementify.php`.
+- The `ELEMENTIFY_BUILD_*` and `ELEMENTIFY_IMG_URI` constants in `functions.php` are unused by the theme (`Assets` builds its own URLs) and kept for child themes; they point at `/assets/build`. `ELEMENTIFY_BUILD_LIB_URI` points at a `library` folder that doesn't exist.
+- `screenshot.png` is still a blank 1200×900 placeholder: replace it before a WordPress.org submission (see `docs/wporg-audit.md`).
 
 ## Working conventions
 
 - Repo-local skills exist in `.opencode/skills/`: `commit-msg` (conventional commits from the staged diff), `changelog` (dated `CHANGELOG.md` entries; no `CHANGELOG.md` exists yet), `php-doc-comments`, `wpcs`. Invoke them by name rather than improvising.
 - Conventional Commit types: `feat`, `fix`, `refactor`, `chore`, `docs`, `style`, `test`. Historical subjects are inconsistent (`fixes`, `sytle fixes`), so follow the skill's format for new commits.
 - `.gitignore` excludes `/assets/build/**/*.map`, so `pnpm start` leaves no untracked files. A production `pnpm build` does change committed files; CI's `git diff --exit-code -- assets/build` catches a stale build, so run `pnpm build` before pushing CSS or JS changes.
-- The release zip contents come from the `files` field in `package.json` (`*.php`, `style.css`, `theme.json`, `screenshot.png`, `readme.txt`, `wpml-config.xml`, `assets/build`, `inc`, `languages`, `template-parts`), not from an ignore list. Anything new the theme needs at runtime must be added there.
+- The release zip contents come from the allowlist `themeFiles` in `Gruntfile.js` (mirrored in the `files` field of `package.json`), not from an ignore list. It ships the runtime files plus `assets/src/` and the build config (`package.json`, `webpack.config.js`, `postcss.config.js`, `babel.config.js`, `.browserslistrc`), because WordPress.org requires the source of compiled files. Anything new the theme needs at runtime must be added there.
 - Dependabot runs weekly and groups `@wordpress/*` separately from other npm packages, and all Composer dev tools into one group. Expect grouped PRs.
