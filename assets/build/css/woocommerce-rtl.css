@@ -1103,11 +1103,11 @@ table.shop_attributes tr:nth-child(odd) td {
 	margin: 0;
 }
 
+/* Shape and type come from the global button settings; View cart keeps a
+   lighter secondary look. */
 .site-header-cart .woocommerce-mini-cart__buttons .button {
 	width: 100%;
 	margin: 0;
-	border-radius: var(--ele-form-selection-field-border-radius, 6px);
-	font-weight: 600;
 	white-space: nowrap;
 }
 
@@ -1645,12 +1645,13 @@ p.no-comments {
 	margin-bottom: 0;
 }
 
-.wc-block-cart .wc-block-cart__submit-button,
-.wc-block-components-checkout-place-order-button {
-	min-height: 52px;
-	border-radius: var(--ele-button-border-radius, 3px);
-	font-size: 1rem;
-	font-weight: 600;
+/*
+ * Block buttons (Proceed to Checkout, Place Order, Apply coupon...) follow the
+ * global button settings. WooCommerce Blocks' own `min-height: 3em` outranks
+ * the theme's base button rule, so restore the global Min Height here.
+ */
+body:not(.woocommerce-block-theme-has-button-styles) .wc-block-components-button.wp-element-button:not(.is-link) {
+	min-height: var(--ele-button-min-height, 40px);
 }
 
 /* Products grid inside the empty cart ("New in store"). */
@@ -1762,8 +1763,6 @@ p.no-comments {
 	justify-content: center;
 	width: 100%;
 	margin: 0;
-	padding: 10px 16px;
-	font-size: 0.875rem;
 }
 
 .wc-block-grid .wc-block-grid__product-onsale {
@@ -1953,11 +1952,6 @@ p.no-comments {
 .wc-block-components-notice-banner {
 	border-radius: var(--ele-shop-radius, 8px);
 	font-size: 0.875rem;
-}
-
-/* Place order button, matching the cart's checkout button. */
-.wc-block-checkout .wc-block-components-checkout-place-order-button {
-	font-weight: 600;
 }
 
 /**
