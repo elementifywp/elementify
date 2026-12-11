@@ -214,14 +214,39 @@
 			} );
 		}
 
+		/**
+		 * Marks a large-screen menu whose items wrap onto a second line, so
+		 * the CSS can give them a compact height. Wrapping depends on width
+		 * only, so the height change can't undo it.
+		 */
+		function markWrapped() {
+			const items = menu.children;
+			const wrapped =
+				desktop.matches &&
+				items.length > 1 &&
+				items[ items.length - 1 ].offsetTop > items[ 0 ].offsetTop;
+
+			menu.classList.toggle( 'ele-menu-wrapped', wrapped );
+		}
+
+		function fitMenu() {
+			markWrapped();
+			fitSubmenus();
+		}
+
 		let fitFrame = 0;
 
 		window.addEventListener( 'resize', () => {
 			window.cancelAnimationFrame( fitFrame );
-			fitFrame = window.requestAnimationFrame( fitSubmenus );
+			fitFrame = window.requestAnimationFrame( fitMenu );
 		} );
 
-		fitSubmenus();
+		fitMenu();
+
+		// Web fonts change the item widths once they load.
+		if ( document.fonts && document.fonts.ready ) {
+			document.fonts.ready.then( fitMenu );
+		}
 
 		// Reset small-screen state when the viewport grows to the desktop layout.
 		desktop.addEventListener( 'change', ( event ) => {

@@ -4422,9 +4422,24 @@ Footer: Site Logo & Description.
 
 	:is(#ele-header-menu-1, .ele-primary-navigation) .ele-main-menu li > a:hover,
 	:is(#ele-header-menu-1, .ele-primary-navigation) .ele-main-menu li > a:focus-visible,
-	:is(#ele-header-menu-1, .ele-primary-navigation) .ele-main-menu li.current-menu-item > a,
-	:is(#ele-header-menu-1, .ele-primary-navigation) .ele-main-menu li.current_page_item > a {
+	:is(#ele-header-menu-1, .ele-primary-navigation) .ele-main-menu li:is(.current-menu-item, .current_page_item, .current-menu-parent, .current-menu-ancestor, .current_page_ancestor) > a {
 		color: var(--ele-primary-color);
+	}
+
+	/*
+	 * The top-level Layout styles (Underline, Double Line, Background) and
+	 * the item background/radius settings are for the horizontal menu. The
+	 * panel lists items plainly and marks hover and the current item with
+	 * the text colour only.
+	 */
+	:is(#ele-header-menu-1, .ele-primary-navigation) .ele-main-menu a::before,
+	:is(#ele-header-menu-1, .ele-primary-navigation) .ele-main-menu a::after {
+		content: none;
+	}
+
+	:is(#ele-header-menu-1, .ele-primary-navigation) .ele-main-menu > li {
+		background: none;
+		border-radius: 0;
 	}
 
 	/*
@@ -4517,10 +4532,16 @@ Footer: Site Logo & Description.
 	}
 
 	/*
-	 * Cap the item height so a long menu that wraps onto a second line adds
-	 * a compact row instead of another full header-height (80px) row.
+	 * Items fill the header row, so every dropdown opens at the row's bottom
+	 * edge. A menu too long for one line wraps (main.js then adds
+	 * ele-menu-wrapped): its items get a compact height instead, so the
+	 * second line doesn't add another full header-height row.
 	 */
 	:is(#ele-header-menu-1, .ele-primary-navigation) .ele-main-menu > li {
+		height: var(--ele-header-row-min-height, 0px);
+	}
+
+	:is(#ele-header-menu-1, .ele-primary-navigation) .ele-main-menu.ele-menu-wrapped > li {
 		height: min(var(--ele-header-row-min-height, 0px), 3.5rem);
 	}
 
@@ -4577,6 +4598,63 @@ Footer: Site Logo & Description.
 	:is(#ele-header-menu-1, .ele-primary-navigation) .ele-main-menu li:focus-within > ul {
 		transition-delay: 0s;
 	}
+
+	/* The label and its caret stay on one line. */
+	:is(#ele-header-menu-1, .ele-primary-navigation) .ele-main-menu > li > a {
+		flex-wrap: nowrap;
+		white-space: nowrap;
+	}
+
+	/*
+	 * A parent keeps its hover colour while its dropdown is open (not with the
+	 * Background style, whose white hover text needs the pill under it).
+	 */
+	:is(#ele-header-menu-1, .ele-primary-navigation):not([data-layout="4"]) .ele-main-menu > li:is(:hover, :focus-within) > a {
+		color: var(--ele-menu-hover-color);
+	}
+
+	/* Submenu caret: small, a little apart from the label. */
+	:where(#ele-header-menu-1, .ele-primary-navigation) .ele-main-menu > li > a > .ele-submenu-icon {
+		margin-inline-start: 3px;
+	}
+
+	:where(#ele-header-menu-1, .ele-primary-navigation) .ele-main-menu .ele-submenu-icon svg {
+		width: var(--ele-submenu-icon-size, 10px);
+		height: var(--ele-submenu-icon-size, 10px);
+		stroke-width: 2.5;
+	}
+
+	/*
+	 * Nested carets point where their submenu opens: to the left by default
+	 * (see above), to the right once main.js flips a list that would leave
+	 * the screen (ele-submenu-align-left).
+	 */
+	:is(#ele-header-menu-1, .ele-primary-navigation) .ele-main-menu ul .ele-submenu-icon {
+		transform: rotate(90deg);
+	}
+
+	:is(#ele-header-menu-1, .ele-primary-navigation) .ele-main-menu ul li:has(> ul.ele-submenu-align-left) > a > .ele-submenu-icon {
+		transform: rotate(-90deg);
+	}
+
+	/* Dropdown items: sentence case, even padding, room for the caret. */
+	:where(#ele-header-menu-1, .ele-primary-navigation) .ele-main-menu li li a {
+		--ele-font-size: 13px;
+		--ele-text-transform: none;
+		--ele-letter-spacing: normal;
+	}
+
+	:is(#ele-header-menu-1, .ele-primary-navigation) .ele-main-menu li li a {
+		padding: calc(var(--ele-dropdown-items-spacing, 17px) - 4px) calc(var(--ele-dropdown-items-spacing, 17px) + 3px);
+	}
+
+	:is(#ele-header-menu-1, .ele-primary-navigation) .ele-main-menu li li:is(.menu-item-has-children, .page_item_has_children) > a {
+		padding-inline-end: calc(var(--ele-dropdown-items-spacing, 17px) + 18px);
+	}
+
+	:is(#ele-header-menu-1, .ele-primary-navigation) .ele-main-menu > li li .ele-submenu-icon {
+		right: calc(var(--ele-dropdown-items-spacing, 17px) - 2px);
+	}
 }
 
 .ele-header-menu-1-wrap nav ul li a.ele-submenu-icon,
@@ -4626,6 +4704,20 @@ nav .ele-submenu-icon {
 	gap: 3px;
 }
 
+/*
+ * Header primary menu on large screens: compact, bold top-level labels so a
+ * typical menu fits on one line beside the logo. The Primary Menu Font
+ * setting overrides any of these (its selector is more specific).
+ */
+@media (min-width: 64em) {
+
+	:where(#ele-header-menu-1, .ele-primary-navigation) .ele-main-menu > li > a {
+		--ele-font-size: 12px;
+		--ele-font-weight: 700;
+		--ele-letter-spacing: normal;
+	}
+}
+
 .ele-footer-menu-wrap nav[data-layout="4"] .ele-main-menu {
 	height: var(--ele-menu-item-height, 30px);
 }
@@ -4654,17 +4746,17 @@ nav .ele-submenu-icon {
 	nav[data-layout="4"]
 	.ele-main-menu
 	li
-	> a:not(.ele-main-menu > li .children a),
+	> a:not(.ele-main-menu > li :is(.sub-menu, .children) a),
 .ele-header-menu-2-wrap
 	nav[data-layout="4"]
 	.ele-main-menu
 	li
-	> a:not(.ele-main-menu > li .children a),
+	> a:not(.ele-main-menu > li :is(.sub-menu, .children) a),
 .ele-footer-menu-wrap
 	nav[data-layout="4"]
 	.ele-main-menu
 	li
-	> a:not(.ele-main-menu > li .children a) {
+	> a:not(.ele-main-menu > li :is(.sub-menu, .children) a) {
 	--ele-menu-hover-color: var(--ele-base-100);
 	--ele-menu-active-color: var(--ele-base-100);
 }
@@ -4676,8 +4768,8 @@ nav .ele-submenu-icon {
 
 .ele-main-menu
 	li
-	> a.ele-menu-link:hover:not(.ele-main-menu > li .sub-menu a:hover),
-.ele-main-menu li > a:hover:not(.ele-main-menu > li .children a:hover) {
+	> a.ele-menu-link:is(:hover, :focus-visible):not(.ele-main-menu > li .sub-menu a),
+.ele-main-menu li > a:is(:hover, :focus-visible):not(.ele-main-menu > li :is(.sub-menu, .children) a) {
 	color: var(--ele-menu-hover-color);
 }
 
@@ -4777,17 +4869,17 @@ nav .ele-submenu-icon {
 	nav[data-layout="2"]
 	.ele-main-menu
 	> li
-	> a:hover::before,
+	> a:is(:hover, :focus-visible)::before,
 .ele-header-menu-1-wrap
 	nav[data-layout="3"]
 	.ele-main-menu
 	> li
-	> a:hover::before,
+	> a:is(:hover, :focus-visible)::before,
 .ele-header-menu-1-wrap
 	nav[data-layout="4"]
 	.ele-main-menu
 	> li
-	> a:hover::before,
+	> a:is(:hover, :focus-visible)::before,
 .ele-header-menu-1-wrap
 	nav[data-layout="2"]
 	.ele-main-menu
@@ -4837,17 +4929,17 @@ nav .ele-submenu-icon {
 	nav[data-layout="2"]
 	.ele-main-menu
 	> li
-	> a:hover::before,
+	> a:is(:hover, :focus-visible)::before,
 .ele-header-menu-2-wrap
 	nav[data-layout="3"]
 	.ele-main-menu
 	> li
-	> a:hover::before,
+	> a:is(:hover, :focus-visible)::before,
 .ele-header-menu-2-wrap
 	nav[data-layout="4"]
 	.ele-main-menu
 	> li
-	> a:hover::before,
+	> a:is(:hover, :focus-visible)::before,
 .ele-header-menu-2-wrap
 	nav[data-layout="2"]
 	.ele-main-menu
@@ -4882,17 +4974,17 @@ nav .ele-submenu-icon {
 	nav[data-layout="2"]
 	.ele-main-menu
 	> li
-	> a:hover::before,
+	> a:is(:hover, :focus-visible)::before,
 .ele-footer-menu-wrap
 	nav[data-layout="3"]
 	.ele-main-menu
 	> li
-	> a:hover::before,
+	> a:is(:hover, :focus-visible)::before,
 .ele-footer-menu-wrap
 	nav[data-layout="4"]
 	.ele-main-menu
 	> li
-	> a:hover::before,
+	> a:is(:hover, :focus-visible)::before,
 .ele-footer-menu-wrap
 	nav[data-layout="2"]
 	.ele-main-menu
@@ -4956,7 +5048,7 @@ nav .ele-submenu-icon {
 	nav[data-layout="3"]
 	.ele-main-menu
 	> li
-	> a:hover::after,
+	> a:is(:hover, :focus-visible)::after,
 .ele-header-menu-1-wrap
 	nav[data-layout="3"]
 	.ele-main-menu
@@ -4976,7 +5068,7 @@ nav .ele-submenu-icon {
 	nav[data-layout="3"]
 	.ele-main-menu
 	> li
-	> a:hover::after,
+	> a:is(:hover, :focus-visible)::after,
 .ele-header-menu-2-wrap
 	nav[data-layout="3"]
 	.ele-main-menu
@@ -4992,7 +5084,7 @@ nav .ele-submenu-icon {
 	.ele-main-menu
 	> li.current_page_item
 	> a::after,
-.ele-footer-menu-wrap nav[data-layout="3"] .ele-main-menu > li > a:hover::after,
+.ele-footer-menu-wrap nav[data-layout="3"] .ele-main-menu > li > a:is(:hover, :focus-visible)::after,
 .ele-footer-menu-wrap
 	nav[data-layout="3"]
 	.ele-main-menu
@@ -5321,12 +5413,12 @@ nav .ele-submenu-icon {
 		--ele-dropdown-background-color,
 		var(--ele-heading-color)
 	);
-	box-shadow: var(--ele-dropdown-menu-shadow);
+	box-shadow: var(--ele-dropdown-menu-shadow, 0 10px 20px rgb(0 0 0 / 0.1));
 	transition: all var(--ele-submenu-transition, var(--ele-transition-normal))
 		ease-in-out;
 }
 
-.ele-main-menu li:hover ul li a {
+.ele-main-menu li:is(:hover, :focus-within) ul li a {
 	--ele-menu-initial-color: var(--ele-base-100);
 	--ele-menu-hover-color: var(--ele-primary-color);
 	--ele-menu-active-color: var(--ele-primary-color);
@@ -5335,12 +5427,12 @@ nav .ele-submenu-icon {
 	border-bottom: var(--ele-dropdown-items-sept);
 }
 
-.ele-main-menu li:hover ul li:last-child a {
+.ele-main-menu li:is(:hover, :focus-within) ul li:last-child a {
 	--ele-dropdown-items-sept: none;
 	border-bottom: none;
 }
 
-.ele-main-menu li:hover ul li a:hover {
+.ele-main-menu li:is(:hover, :focus-within) ul li a:is(:hover, :focus-visible) {
 	background-color: var(
 		--ele-dropdown-background-color,
 		var(--ele-heading-color)
@@ -5348,7 +5440,7 @@ nav .ele-submenu-icon {
 	color: var(--ele-menu-hover-color);
 }
 
-.ele-main-menu li.current-menu-parent:hover ul li.current-menu-item a {
+.ele-main-menu li.current-menu-parent:is(:hover, :focus-within) ul li.current-menu-item a {
 	color: var(--ele-menu-active-color);
 }
 
@@ -5401,6 +5493,16 @@ nav .ele-submenu-icon {
 	display: flex;
 	align-items: center;
 	flex-wrap: wrap;
+}
+
+/*
+ * The footer has no header row height, so the rule above made footer items
+ * 0px tall (invisible with the Background style, whose items clip their
+ * overflow). Size them by the footer menu's Items Height instead (30px when
+ * left at its default, which prints no variable).
+ */
+.ele-footer-menu-wrap .ele-main-menu > li:not(.ele-main-menu > li .sub-menu) {
+	height: var(--ele-menu-item-height, 30px);
 }
 
 .ele-main-menu > li a:not(.ele-main-menu > li .sub-menu a),
@@ -9808,7 +9910,13 @@ form textarea {
 	position: fixed;
 }
 
-.ele-header-search-inline .ele-builder-col-element {
+/*
+ * Anchor the inline search popup to the search element only. On every
+ * builder element this also became the containing block of the mobile
+ * menu panel (`.toggled .ele-main-menu`, absolute, left/right 0), which
+ * shrank it to the 44px hamburger column.
+ */
+.ele-header-search-inline .ele-builder-col-element[data-builder-element="search"] {
 	position: relative;
 }
 
