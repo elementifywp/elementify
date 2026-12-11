@@ -9288,9 +9288,11 @@ form textarea {
 /* --------------------------------------------------------------
 # Article Image
 -------------------------------------------------------------- */
+
+/* Only while the Image Animation setting is on (body class). */
 @media (prefers-reduced-motion: no-preference) {
 
-	article img {
+	.ele-image-animation article img {
 		scale: 0.8;
 		opacity: 0;
 		animation: fade-in linear forwards;
@@ -9303,9 +9305,9 @@ form textarea {
 	 * (classic comments are <article>s; the Avatar block sits in the post's):
 	 * none of them should scroll-reveal.
 	 */
-	.ele-related-posts-wrap article img,
-	.comment-list article img,
-	article .wp-block-avatar img {
+	.ele-image-animation .ele-related-posts-wrap article img,
+	.ele-image-animation .comment-list article img,
+	.ele-image-animation article .wp-block-avatar img {
 		scale: 1;
 		opacity: 1;
 		animation: none;

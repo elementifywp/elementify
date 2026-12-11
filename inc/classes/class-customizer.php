@@ -42,13 +42,15 @@ class Customizer {
 	}
 
 	/**
-	 * Move the Schema Markup switch into the Elementify Framework
-	 * "Performance" section (Customizer → Global → Performance).
+	 * Move the Schema Markup and Image Animation switches into the
+	 * Elementify Framework "Performance" section (Customizer → Global →
+	 * Performance).
 	 *
 	 * The section and the switch control are the plugin's, so the move only
 	 * happens when both exist; without the plugin the theme's own top-level
-	 * "Schema Markup" section and checkbox stay. The setting itself remains
-	 * the theme's `elementify_schema_org_markup` either way.
+	 * "Schema Markup" and "Image Animation" sections and checkboxes stay. The
+	 * settings remain the theme's (`elementify_schema_org_markup`,
+	 * `elementify_image_animation`) either way.
 	 *
 	 * @param \WP_Customize_Manager $wp_customize Theme Customizer object.
 	 * @return void
@@ -77,7 +79,7 @@ class Customizer {
 					'priority'    => 20,
 					'label'       => esc_html__( 'Schema Markup', 'elementify' ),
 					'input_attrs' => [
-						'class' => 'uppercase text-sm font-bold text-gray-700 tracking-wider',
+						'class' => 'uppercase text-sm font-bold text-gray-700 tracking-wider mt-4',
 					],
 				]
 			)
@@ -92,6 +94,23 @@ class Customizer {
 					'priority'    => 25,
 					'label'       => esc_html__( 'Enable schema.org markup', 'elementify' ),
 					'description' => esc_html__( 'Add schema.org microdata attributes to the theme\'s markup: the header, navigation, sidebar and footer, each post\'s headline, image, author and dates, comments and breadcrumbs. Turn this off if a plugin already adds structured data for the same items.', 'elementify' ),
+					'default'     => true,
+				]
+			)
+		);
+
+		$wp_customize->remove_control( 'elementify_image_animation' );
+		$wp_customize->remove_section( 'elementify_image_animation_section' );
+
+		$wp_customize->add_control(
+			new $toggle_class(
+				$wp_customize,
+				'elementify_image_animation',
+				[
+					'section'     => 'elementify_framework_performance',
+					'priority'    => 15,
+					'label'       => esc_html__( 'Animate post images on scroll', 'elementify' ),
+					'description' => esc_html__( 'Images inside posts fade and scale in as they scroll into view. Visitors who ask their device for reduced motion never see it.', 'elementify' ),
 					'default'     => true,
 				]
 			)
@@ -139,6 +158,33 @@ class Customizer {
 				'type'    => 'checkbox',
 				'section' => 'elementify_schema',
 				'label'   => esc_html__( 'Enable schema.org markup', 'elementify' ),
+			]
+		);
+
+		$wp_customize->add_section(
+			'elementify_image_animation_section',
+			[
+				'title'       => esc_html__( 'Image Animation', 'elementify' ),
+				'description' => esc_html__( 'Images inside posts fade and scale in as they scroll into view. Visitors who ask their device for reduced motion never see it.', 'elementify' ),
+				'priority'    => 161,
+			]
+		);
+
+		$wp_customize->add_setting(
+			'elementify_image_animation',
+			[
+				// '1' reads as on, matching the `true` fallback in Utils::has_image_animation().
+				'default'           => '1',
+				'sanitize_callback' => 'wp_validate_boolean',
+			]
+		);
+
+		$wp_customize->add_control(
+			'elementify_image_animation',
+			[
+				'type'    => 'checkbox',
+				'section' => 'elementify_image_animation_section',
+				'label'   => esc_html__( 'Animate post images on scroll', 'elementify' ),
 			]
 		);
 

@@ -301,6 +301,25 @@ class Utils {
 	}
 
 	/**
+	 * Whether post images fade and scale in as they scroll into view.
+	 *
+	 * Controlled by the "Image Animation" Customizer setting (on by default).
+	 * Visitors who ask for reduced motion never get it (main.css).
+	 *
+	 * @return bool
+	 */
+	public static function has_image_animation() {
+		$enabled = (bool) get_theme_mod( 'elementify_image_animation', true );
+
+		/**
+		 * Filters whether post images animate in on scroll.
+		 *
+		 * @param bool $enabled Whether the animation is enabled.
+		 */
+		return (bool) apply_filters( 'elementify_has_image_animation', $enabled );
+	}
+
+	/**
 	 * Whether schema.org microdata should be printed.
 	 *
 	 * Controlled by the "Schema Markup" Customizer setting, and filterable so

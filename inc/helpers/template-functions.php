@@ -42,6 +42,11 @@ if ( ! function_exists( 'elementify_body_classes' ) ) {
 		$classes[] = 'ele-button-fill';
 		$classes[] = 'ele-link-type-1';
 
+		// Scroll-in animation of post images (main.css "Article Image").
+		if ( \Elementify\Inc\Utils::has_image_animation() ) {
+			$classes[] = 'ele-image-animation';
+		}
+
 		/**
 		 * Filters the custom body classes added by the theme.
 		 *
