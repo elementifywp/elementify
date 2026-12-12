@@ -13107,3 +13107,42 @@ body .storydocs-wrap {
 		padding-inline: 16px;
 	}
 }
+
+/* --------------------------------------------------------------
+# Footer Builder: responsive columns
+--------------------------------------------------------------
+ * The builder's column widths (ele-col-N) and offsets (off-N) apply at
+ * every width. Phones stack every element full width; tablets put rows of
+ * three or more elements in two columns. Kept last so it beats the width,
+ * offset and padding rules above, which have the same specificity.
+ */
+@media (max-width: 767.98px) {
+
+	.ele-site-footer [class~="ele-builder-column"] > .ele-builder-column-items:nth-child(n) {
+		flex-basis: 100%;
+		max-width: 100%;
+		margin-left: 0;
+		padding-inline: 0;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+
+	.ele-site-footer .ele-builder-column:is(.ele-builder-column-3, .ele-builder-column-4, .ele-builder-column-5, .ele-builder-column-6) {
+		row-gap: calc(var(--ele-col-gap, 1em) * 1.5);
+	}
+
+	.ele-site-footer :is(.ele-builder-column-3, .ele-builder-column-4, .ele-builder-column-5, .ele-builder-column-6) > .ele-builder-column-items {
+		flex-basis: 50%;
+		max-width: 50%;
+		margin-left: 0;
+	}
+
+	.ele-site-footer :is(.ele-builder-column-3, .ele-builder-column-4, .ele-builder-column-5, .ele-builder-column-6) > .ele-builder-column-items:nth-child(2n+1) {
+		padding-inline-start: 0;
+	}
+
+	.ele-site-footer :is(.ele-builder-column-3, .ele-builder-column-4, .ele-builder-column-5, .ele-builder-column-6) > .ele-builder-column-items:nth-child(2n) {
+		padding-inline-end: 0;
+	}
+}

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-11T05:46:26+00:00\n"
+"POT-Creation-Date: 2026-12-11T14:32:58+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: elementify\n"
@@ -142,19 +142,33 @@ msgctxt "weekly archives date format"
 msgid "W"
 msgstr ""
 
-#: inc/classes/class-customizer.php:78
-#: inc/classes/class-customizer.php:120
+#: inc/classes/class-customizer.php:80
+#: inc/classes/class-customizer.php:139
 msgid "Schema Markup"
 msgstr ""
 
-#: inc/classes/class-customizer.php:93
-#: inc/classes/class-customizer.php:141
+#: inc/classes/class-customizer.php:95
+#: inc/classes/class-customizer.php:160
 msgid "Enable schema.org markup"
 msgstr ""
 
-#: inc/classes/class-customizer.php:94
-#: inc/classes/class-customizer.php:121
+#: inc/classes/class-customizer.php:96
+#: inc/classes/class-customizer.php:140
 msgid "Add schema.org microdata attributes to the theme's markup: the header, navigation, sidebar and footer, each post's headline, image, author and dates, comments and breadcrumbs. Turn this off if a plugin already adds structured data for the same items."
+msgstr ""
+
+#: inc/classes/class-customizer.php:112
+#: inc/classes/class-customizer.php:187
+msgid "Animate post images on scroll"
+msgstr ""
+
+#: inc/classes/class-customizer.php:113
+#: inc/classes/class-customizer.php:168
+msgid "Images inside posts fade and scale in as they scroll into view. Visitors who ask their device for reduced motion never see it."
+msgstr ""
+
+#: inc/classes/class-customizer.php:167
+msgid "Image Animation"
 msgstr ""
 
 #: inc/classes/class-menus.php:53
@@ -259,33 +273,33 @@ msgstr ""
 msgid "Page"
 msgstr ""
 
-#: inc/helpers/template-functions.php:158
+#: inc/helpers/template-functions.php:163
 msgid "Skip to content"
 msgstr ""
 
-#: inc/helpers/template-functions.php:678
+#: inc/helpers/template-functions.php:683
 msgid "One Comment"
 msgstr ""
 
 #. translators: %s: The count of comments.
-#: inc/helpers/template-functions.php:681
+#: inc/helpers/template-functions.php:686
 #, php-format
 msgid "%s Comments"
 msgstr ""
 
-#: inc/helpers/template-functions.php:712
+#: inc/helpers/template-functions.php:717
 msgid "Comments are closed."
 msgstr ""
 
-#: inc/helpers/template-functions.php:748
+#: inc/helpers/template-functions.php:753
 msgid "Error code: 404"
 msgstr ""
 
-#: inc/helpers/template-functions.php:749
+#: inc/helpers/template-functions.php:754
 msgid "Oops! That page can&rsquo;t be found."
 msgstr ""
 
-#: inc/helpers/template-functions.php:750
+#: inc/helpers/template-functions.php:755
 msgid "This is not the page you are looking for"
 msgstr ""
 
