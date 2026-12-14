@@ -24,7 +24,7 @@ License: GNU General Public License v2 or later
 	--ele-frame-size: 4px;
 
 	/* Layout */
-	--ele-container-width-base: calc(90vw - var(--ele-frame-size) * 2);
+	--ele-container-width-base: calc(100vw - var(--ele-frame-size) * 2);
 	--ele-container-max-width: 1280px;
 	--ele-container-narrow-width: 750px;
 	--ele-container-width: min(100%, var(--ele-container-width-base));
@@ -10238,19 +10238,22 @@ form textarea {
 	padding: var(--ele-col-gap, 1em) 0;
 }
 
+/*
+ * Element Divider (a row's `…_divider` setting, written by the plugin as the
+ * `--ele-builder-col-sept` border shorthand): a line after each element,
+ * beside it where elements sit side by side and under it where they stack
+ * (phones; see "Footer Builder: responsive columns").
+ */
 .ele-site-footer
 	.ele-col-sept-enable
 	[class~="ele-builder-column"]
 	> .ele-builder-column-items:not(:last-child)::before {
 	position: absolute;
-	display: block;
+	inset-block: 0;
+	inset-inline-end: 0;
 	content: "";
-	height: 100%;
-	width: 100%;
-	right: 0;
-	top: 1px;
-	border-bottom: var(--ele-builder-col-sept, 0px solid var(--ele-base-300));
-	z-index: -1;
+	pointer-events: none;
+	border-inline-end: var(--ele-builder-col-sept, none);
 }
 
 .ele-site-footer
@@ -10783,7 +10786,7 @@ html.sr .ele-has-scroll-reveal .ele-pagination-wrap {
 	}
 
 	:root {
-		--ele-container-width-base: calc(90vw - var(--ele-frame-size, 0px) * 2);
+		--ele-container-width-base: calc(100vw - var(--ele-frame-size, 0px) * 2);
 	}
 
 	.main-navigation-sm {
@@ -13124,6 +13127,16 @@ body .storydocs-wrap {
 		margin-left: 0;
 		padding-inline: 0;
 	}
+
+	.ele-site-footer
+		.ele-col-sept-enable
+		[class~="ele-builder-column"]
+		> .ele-builder-column-items:not(:last-child)::before {
+		inset-block-start: auto;
+		inset-inline-start: 0;
+		border-inline-end: 0;
+		border-block-end: var(--ele-builder-col-sept, none);
+	}
 }
 
 @media (min-width: 768px) and (max-width: 1023.98px) {
@@ -13144,5 +13157,10 @@ body .storydocs-wrap {
 
 	.ele-site-footer :is(.ele-builder-column-3, .ele-builder-column-4, .ele-builder-column-5, .ele-builder-column-6) > .ele-builder-column-items:nth-child(2n) {
 		padding-inline-end: 0;
+	}
+
+	/* The divider stays between the two columns only. */
+	.ele-site-footer .ele-col-sept-enable .ele-builder-column:is(.ele-builder-column-3, .ele-builder-column-4, .ele-builder-column-5, .ele-builder-column-6) > .ele-builder-column-items:nth-child(2n)::before {
+		content: none;
 	}
 }
