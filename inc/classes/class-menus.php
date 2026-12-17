@@ -51,8 +51,7 @@ class Menus {
 		register_nav_menus(
 			[
 				'menu-1' => esc_html__( 'Primary Menu', 'elementify' ),
-				'menu-2' => esc_html__( 'Secondary Menu', 'elementify' ),
-				'menu-3' => esc_html__( 'Sidebar Menu', 'elementify' ),
+				'menu-2' => esc_html__( 'Mobile Menu', 'elementify' ),
 				'menu-4' => esc_html__( 'Footer Menu', 'elementify' ),
 			]
 		);
